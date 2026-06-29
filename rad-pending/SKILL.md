@@ -9,7 +9,7 @@ This is a **read-only** view of the approval queue. Use it to tell the exec what
 waiting on them, or to review recent activity. It never changes anything.
 
 ```bash
-curl -sS -X POST "$RAD_N8N_WEBHOOK_BASE/agent-context" \
+curl -sS --retry 2 --retry-connrefused --connect-timeout 20 -X POST "$RAD_N8N_WEBHOOK_BASE/agent-context" \
   -H "X-Webhook-Token: $WEBHOOK_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "status": "Pending Approval" }'

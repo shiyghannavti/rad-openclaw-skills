@@ -9,7 +9,7 @@ Runs a question through the org's **own** private search + crawl pipeline (SearX
 Crawl4AI, routed through n8n) — no third-party SaaS sees the query. Read-only.
 
 ```bash
-curl -sS -X POST "$RAD_N8N_WEBHOOK_BASE/research" \
+curl -sS --retry 2 --retry-connrefused --connect-timeout 20 -X POST "$RAD_N8N_WEBHOOK_BASE/research" \
   -H "X-Webhook-Token: $WEBHOOK_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "query": "Recent funding rounds for Acme Corp competitors in 2026" }'

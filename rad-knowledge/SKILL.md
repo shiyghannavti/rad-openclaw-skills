@@ -9,7 +9,7 @@ Answers questions from the org's **internal** documents (RAG with citations). Re
 Prefer this over web search or guessing whenever the answer lives in company docs.
 
 ```bash
-curl -sS -X POST "$RAD_N8N_WEBHOOK_BASE/kb-ask" \
+curl -sS --retry 2 --retry-connrefused --connect-timeout 20 -X POST "$RAD_N8N_WEBHOOK_BASE/kb-ask" \
   -H "X-Webhook-Token: $WEBHOOK_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "question": "What is our standard payment-terms clause for SOWs?" }'

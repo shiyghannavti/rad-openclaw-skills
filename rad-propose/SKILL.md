@@ -14,7 +14,7 @@ When the exec asks you to send an email, schedule a meeting, draft a doc, or cre
 task, call the **agent-propose** webhook with the `exec` tool:
 
 ```bash
-curl -sS -X POST "$RAD_N8N_WEBHOOK_BASE/agent-propose" \
+curl -sS --retry 2 --retry-connrefused --connect-timeout 20 -X POST "$RAD_N8N_WEBHOOK_BASE/agent-propose" \
   -H "X-Webhook-Token: $WEBHOOK_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{

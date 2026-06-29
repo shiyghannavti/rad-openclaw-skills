@@ -9,7 +9,7 @@ Read-only view of the exec's upcoming events (via n8n → Google Calendar). Use 
 the exec or to check for conflicts **before** proposing a `calendar_create` with `rad-propose`.
 
 ```bash
-curl -sS -X POST "$RAD_N8N_WEBHOOK_BASE/calendar-brief" \
+curl -sS --retry 2 --retry-connrefused --connect-timeout 20 -X POST "$RAD_N8N_WEBHOOK_BASE/calendar-brief" \
   -H "X-Webhook-Token: $WEBHOOK_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "days": 7 }'

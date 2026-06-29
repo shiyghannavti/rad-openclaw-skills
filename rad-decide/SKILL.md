@@ -10,7 +10,7 @@ The exec approves or rejects an action **in chat**; you relay that decision here
 the row to `Approved`, and a separate n8n runner executes it within ~2 minutes.
 
 ```bash
-curl -sS -X POST "$RAD_N8N_WEBHOOK_BASE/agent-approve" \
+curl -sS --retry 2 --retry-connrefused --connect-timeout 20 -X POST "$RAD_N8N_WEBHOOK_BASE/agent-approve" \
   -H "X-Webhook-Token: $WEBHOOK_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "action_id": "ACT-...", "decision": "approve", "decided_by": "exec" }'
